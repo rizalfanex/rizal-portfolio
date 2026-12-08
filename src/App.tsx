@@ -1198,7 +1198,11 @@ function App() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <span>© {new Date().getFullYear()} Mochamad Rizal Fauzan</span>
-          <span>AI Research · Computer Vision · Electrical Engineering</span>
+          <nav className="footer-links" aria-label="More pages">
+            <a href="/about/">About</a>
+            <a href="/publications/">All publications</a>
+            <a href="/llms.txt">llms.txt</a>
+          </nav>
         </div>
       </footer>
     </>
