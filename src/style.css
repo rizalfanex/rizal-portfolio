@@ -1669,3 +1669,24 @@ button {
     display: none;
   }
 }
+
+/* Awards (publications + hero) */
+.pub-award,
+.hero-award {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0;
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.hero-award {
+  margin: 0.25rem 0 1.25rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  font-size: 0.9rem;
+}
