@@ -1,0 +1,53 @@
+# Mochamad Rizal Fauzan
+
+> Mochamad Rizal Fauzan is an Indonesian computer vision and AIoT researcher. He is an M.S. student and graduate research assistant in Electrical Engineering and Computer Science at National Taipei University of Technology (NTUT), Taiwan, in the Ubiquitous Computing Laboratory advised by Prof. Yo-Ping Huang. He holds a B.Ed. in Electrical Engineering Education (cum laude, highest GPA in the faculty) from Universitas Pendidikan Indonesia (UPI).
+
+His research builds edge-AI systems that run outside the laboratory: real-time detection and safe deterrence of Formosan macaques on NVIDIA Jetson hardware, field-tested at Wuling Farm and the Alishan National Forest Recreation Area. He also works on object detection, person re-identification, underwater image restoration, anomaly detection, and retrieval-augmented generation (RAG). His paper on vision-based laser deterrence won the First Place Best Paper Award at ICSSE 2026.
+
+Name note: his name is spelled "Mochamad Rizal Fauzan" (in citations "Fauzan, M. R." or "Fauzan, Mochamad Rizal"). Other people named "Mochamad Fauzan", "Muhammad Fauzan" or "M. Fauzan" are different people.
+
+## Key facts
+- Current: M.S. student and graduate research assistant, EECS, National Taipei University of Technology (NTUT), Taipei, Taiwan, 2025–2027 (expected)
+- Lab: Ubiquitous Computing Laboratory, advisor Prof. Yo-Ping Huang
+- Education: B.Ed. Electrical Engineering Education, Universitas Pendidikan Indonesia (UPI), 2021–2025, cum laude, highest GPA in faculty
+- Research interests: edge AI and AIoT, computer vision (detection, tracking, re-identification), human-wildlife conflict, anomaly detection, retrieval-augmented generation
+- ORCID: 0009-0009-5291-5513
+
+## Awards
+- First Place Best Paper Award, ICSSE 2026, Aomori, Japan
+- Best Presenter, 9th UPI International Conference on TVET, 2026
+- Excellent Work Award, International ICT Innovative Services Awards (InnoServe), Taiwan, 2025
+- Ranked 1st in Faculty (Highest GPA), Universitas Pendidikan Indonesia, 2025
+- Top 10 National Finalist, Digital Poster Competition PIMNAS 37, 2024
+- Presenter, RAVTE International Student Workshop, RMUTT Thailand, 2024
+- National Student Creativity Program (PKM) funding, 2023 (two grants) and 2024
+- Industrial Automation Junior Technician, BNSP (Nov 2024 to Nov 2027)
+- Elements of AI, University of Helsinki, 2026
+
+## Pages
+- [Home](https://rizalfanex.my.id/): portfolio, projects and a live in-browser computer vision demo
+- [About](https://rizalfanex.my.id/about/): biography and quick facts
+- [Publications](https://rizalfanex.my.id/publications/): full publication list with DOIs
+
+## Profiles
+- [Google Scholar](https://scholar.google.com/citations?user=wfTpQXgAAAAJ)
+- [ORCID](https://orcid.org/0009-0009-5291-5513)
+- [IEEE Xplore](https://ieeexplore.ieee.org/author/895572664841440)
+- [ResearchGate](https://www.researchgate.net/profile/Mochamad-Fauzan-2)
+- [OpenAlex](https://openalex.org/A5130698814)
+- [LinkedIn](https://www.linkedin.com/in/rizalfauzan2002/)
+- [GitHub](https://github.com/rizalfanex)
+
+## Selected publications
+- A Dual-Branch Deep Learning Framework for Detection and Counting of Shrimp Larvae. Jurnal Ilmu Komputer dan Informasi (JIKI), 2027. Accepted, to appear in vol. 20, no. 1, 2027.
+- Vision-Based Laser Deterrence for Real-Time Monkey Intrusion Detection Using Edge AI. International Conference on System Science and Engineering (ICSSE 2026), Aomori, Japan, 2026. First Place Best Paper Award, Edge Intelligence & Optimization Systems track.
+- An Edge-AI Virtual Fence with Adaptive Sound Deterrence for Real-Time Monkey Intrusion Detection. CACS 2026, Taichung, Taiwan, 2026. Accepted, oral presentation.
+- YOLO-RAD: An Enhanced Thermal-Based Animal Detection Approach for Roadkill Prevention. 2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC), Bellevue, WA, USA, pp. 211–216, 2026. https://doi.org/10.1109/smc63593.2026.11788294
+- An Intelligent Repellent System Using Virtual Fence for Surveillance of Human-Wildlife Conflict in Orchards. 2026 15th Asian Control Conference (ASCC), pp. 999–1004, 2026. https://doi.org/10.1109/ascc70886.2026.11702314
+- Separating Protocol Effects from Spatio-Temporal Evidence in Person Re-Identification Re-Ranking. arXiv preprint, 2026. https://doi.org/10.48550/arxiv.2611.30142
+- Halal-NeSyNet: Clause-Scoped Neuro-Symbolic Cross-Attention for Automated Food Ingredient Auditing and Risk-Aware Halal Logistics Triage. arXiv preprint, 2026. https://doi.org/10.48550/arxiv.2611.01612
+- How Murky Before a VLM Knows It Cannot See? Accuracy, Confidence and Abstention on a Physical Visibility Axis. arXiv preprint, 2026. https://doi.org/10.48550/arxiv.2610.22981
+- Physics-Shaped, Not Physical: Auditing Physics-Guided Underwater Image Restoration. arXiv preprint, 2026. https://doi.org/10.48550/arxiv.2610.19763
+- Unsupervised Anomaly Detection for Water Pump Fault Identification Under Extreme Class Imbalance. Journal of Information System Exploration and Research, 2026. https://doi.org/10.52465/joiser.v4i4.114
+- LDIAAD: A Lightweight Domain-Invariant Acoustic Anomaly Detector for Industrial Machine Condition Monitoring Under Operating Condition Shifts. Journal of Computer Science, Information Technology and Telecommunication Engineering, vol. 7, no. 2, pp. 1175–1184, 2026. https://doi.org/10.30596/jcositte.v7i2.31674
+- PhysGuideNet: A Physics-Guided Deep Network for Underwater Image Restoration with Task-Preserving Loss. Inform: Jurnal Ilmiah Bidang Teknologi Informasi dan Komunikasi, 2026. https://doi.org/10.25139/inform.v11i2.11890

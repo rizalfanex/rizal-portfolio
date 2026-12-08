@@ -1690,3 +1690,17 @@ button {
   background: color-mix(in srgb, var(--color-accent) 8%, transparent);
   font-size: 0.9rem;
 }
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 600;
+}
