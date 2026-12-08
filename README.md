@@ -6,6 +6,7 @@ Premium technical portfolio for AI research, computer vision, IoT, LLM systems, 
 
 - LinkedIn: https://www.linkedin.com/in/rizalfauzan2002/
 - Google Scholar: https://scholar.google.com/citations?user=wfTpQXgAAAAJ&hl=en
+- ORCID: https://orcid.org/0009-0009-5291-5513
 - GitHub: https://github.com/rizalfanex
 
 ## Highlights

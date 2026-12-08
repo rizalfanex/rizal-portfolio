@@ -7,6 +7,7 @@ import {
   BriefcaseBusiness,
   Crosshair,
   ExternalLink,
+  Fingerprint,
   GitBranch,
   GraduationCap,
   Lightbulb,
@@ -64,6 +65,7 @@ const profile = {
     "I build applied AI systems across computer vision, language models, IoT, and electrical engineering. My work connects research, software, embedded systems, and real-world deployment.",
   linkedin: "https://www.linkedin.com/in/rizalfauzan2002/",
   scholar: "https://scholar.google.com/citations?user=wfTpQXgAAAAJ&hl=en",
+  orcid: "https://orcid.org/0009-0009-5291-5513",
   github: "https://github.com/rizalfanex",
 };
 
@@ -88,6 +90,12 @@ const profileLinks = [
     href: profile.scholar,
     meta: "Research footprint",
     icon: GraduationCap,
+  },
+  {
+    label: "ORCID",
+    href: profile.orcid,
+    meta: "Researcher ID",
+    icon: Fingerprint,
   },
   {
     label: "GitHub",
@@ -558,7 +566,7 @@ function App() {
                   href={link.href}
                   key={link.label}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="me noreferrer"
                   aria-label={`Open ${link.label}`}
                 >
                   <Icon size={18} aria-hidden="true" />
