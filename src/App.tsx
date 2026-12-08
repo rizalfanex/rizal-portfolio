@@ -3,10 +3,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   Activity,
   ArrowUpRight,
-  Award,
+  BookOpen,
   BriefcaseBusiness,
   Crosshair,
   ExternalLink,
+  FileText,
+  Fingerprint,
   GitBranch,
   GraduationCap,
   Lightbulb,
@@ -14,7 +16,6 @@ import {
   Mail,
   MapPin,
   Menu,
-  Newspaper,
   Sun,
   Wind,
   X,
@@ -54,6 +55,20 @@ type MediaItem = {
   tag: string;
 };
 
+type PublicationType = "conference" | "journal" | "preprint";
+
+type Publication = {
+  title: string;
+  authors: string[];
+  venue: string;
+  year: number;
+  type: PublicationType;
+  doi?: string;
+  pdf?: string;
+};
+
+const SELF = "Mochamad Rizal Fauzan";
+
 const profile = {
   name: "Mochamad Rizal Fauzan",
   title: "AI Researcher & Computer Vision Engineer",
@@ -64,59 +79,232 @@ const profile = {
     "I build applied AI systems across computer vision, language models, IoT, and electrical engineering. My work connects research, software, embedded systems, and real-world deployment.",
   linkedin: "https://www.linkedin.com/in/rizalfauzan2002/",
   scholar: "https://scholar.google.com/citations?user=wfTpQXgAAAAJ&hl=en",
+  orcid: "https://orcid.org/0009-0009-5291-5513",
   github: "https://github.com/rizalfanex",
 };
 
 const navItems = [
-  { href: "#live-scan", label: "Live Scan" },
-  { href: "#work", label: "Profile" },
-  { href: "#case-study", label: "Field Cases" },
-  { href: "#timeline", label: "Trajectory" },
-  { href: "#proof", label: "Field Log" },
-  { href: "#skills", label: "Capability" },
+  { href: "#research", label: "Research" },
+  { href: "#publications", label: "Publications" },
+  { href: "#projects", label: "Projects" },
+  { href: "#live-scan", label: "Live Demo" },
+  { href: "#experience", label: "Experience" },
+  { href: "#news", label: "News" },
 ];
 
 const profileLinks = [
+  { label: "Google Scholar", href: profile.scholar, icon: GraduationCap },
+  { label: "ORCID", href: profile.orcid, icon: Fingerprint },
+  { label: "LinkedIn", href: profile.linkedin, icon: BriefcaseBusiness },
+  { label: "GitHub", href: profile.github, icon: GitBranch },
+];
+
+const researchFocus = [
   {
-    label: "LinkedIn",
-    href: profile.linkedin,
-    meta: "Professional profile",
-    icon: BriefcaseBusiness,
+    title: "AI systems that connect research and implementation",
+    body: "LLM-based assistants, document retrieval, backend processing, user interfaces, and applied AI workflows.",
   },
   {
-    label: "Google Scholar",
-    href: profile.scholar,
-    meta: "Research footprint",
-    icon: GraduationCap,
+    title: "Computer vision beyond static experiments",
+    body: "Thermal and RGB detection, image restoration, robustness audits, and field-deployed AIoT monitoring with real-time alerts.",
   },
   {
-    label: "GitHub",
-    href: profile.github,
-    meta: "Code and projects",
-    icon: GitBranch,
+    title: "Electrical engineering foundation",
+    body: "Embedded systems, sensors, microcontrollers, IoT, power electronics, and control systems.",
   },
 ];
 
-const metrics = [
-  ["4.0/4.0", "Current MSc GPA"],
-  ["3.96/4.0", "Bachelor GPA"],
-  ["#1", "Best Graduate"],
-  ["9", "External Features"],
+// Sources: OpenAlex author records for Mochamad Rizal Fauzan (NTUT and UPI profiles)
+// and Garuda (Kemdiktisaintek) for the Edsence paper and the HEPIX DOI.
+const publications: Publication[] = [
+  {
+    title: "YOLO-RAD: An Enhanced Thermal-Based Animal Detection Approach for Roadkill Prevention",
+    authors: ["Irgi Surya", SELF, "Yo-Ping Huang"],
+    venue: "2026 IEEE International Conference on Systems, Man, and Cybernetics (SMC)",
+    year: 2026,
+    type: "conference",
+    doi: "10.1109/smc63593.2026.11788294",
+  },
+  {
+    title: "An Intelligent Repellent System Using Virtual Fence for Surveillance of Human-Wildlife Conflict in Orchards",
+    authors: ["Irgi Surya", SELF, "Yo-Ping Huang"],
+    venue: "2026 15th Asian Control Conference (ASCC), IEEE",
+    year: 2026,
+    type: "conference",
+    doi: "10.1109/ascc70886.2026.11702314",
+  },
+  {
+    title: "Separating Protocol Effects from Spatio-Temporal Evidence in Person Re-Identification Re-Ranking",
+    authors: [SELF, "Doan Pham Thao Nhu", "Jeslin Konthoujam", "Purit Hongjirakul", "Lakshay Chawla"],
+    venue: "arXiv preprint",
+    year: 2026,
+    type: "preprint",
+    doi: "10.48550/arxiv.2611.30142",
+    pdf: "https://arxiv.org/pdf/2611.30142",
+  },
+  {
+    title: "Halal-NeSyNet: Clause-Scoped Neuro-Symbolic Cross-Attention for Automated Food Ingredient Auditing and Risk-Aware Halal Logistics Triage",
+    authors: [SELF, "Nai'la Nursyifa", "Irgi Surya"],
+    venue: "arXiv preprint",
+    year: 2026,
+    type: "preprint",
+    doi: "10.48550/arxiv.2611.01612",
+    pdf: "https://arxiv.org/pdf/2611.01612",
+  },
+  {
+    title: "How Murky Before a VLM Knows It Cannot See? Accuracy, Confidence and Abstention on a Physical Visibility Axis",
+    authors: [SELF, "Irgi Surya"],
+    venue: "arXiv preprint",
+    year: 2026,
+    type: "preprint",
+    doi: "10.48550/arxiv.2610.22981",
+    pdf: "https://arxiv.org/pdf/2610.22981",
+  },
+  {
+    title: "Physics-Shaped, Not Physical: Auditing Physics-Guided Underwater Image Restoration",
+    authors: [SELF, "Irgi Surya"],
+    venue: "arXiv preprint",
+    year: 2026,
+    type: "preprint",
+    doi: "10.48550/arxiv.2610.19763",
+    pdf: "https://arxiv.org/pdf/2610.19763",
+  },
+  {
+    title: "Unsupervised Anomaly Detection for Water Pump Fault Identification Under Extreme Class Imbalance",
+    authors: [SELF, "Ghayrie Habsy Alghifary", "Muhamad Husen"],
+    venue: "Journal of Information System Exploration and Research",
+    year: 2026,
+    type: "journal",
+    doi: "10.52465/joiser.v4i4.114",
+  },
+  {
+    title: "LDIAAD: A Lightweight Domain-Invariant Acoustic Anomaly Detector for Industrial Machine Condition Monitoring Under Operating Condition Shifts",
+    authors: [SELF],
+    venue: "Journal of Computer Science Information Technology and Telecommunication Engineering",
+    year: 2026,
+    type: "journal",
+    pdf: "https://jurnal.umsu.ac.id/index.php/jcositte/article/download/31674/16176",
+  },
+  {
+    title: "PhysGuideNet: A Physics-Guided Deep Network for Underwater Image Restoration with Task-Preserving Loss",
+    authors: [SELF, "Irgi Surya", "Jaja Kustija", "Resa Pramudita", "Rufaidah Kamilia Ahsani"],
+    venue: "Inform: Jurnal Ilmiah Bidang Teknologi Informasi dan Komunikasi",
+    year: 2026,
+    type: "journal",
+    doi: "10.25139/inform.v11i2.11890",
+  },
+  {
+    title: "SiloSense: An IoT-Based Corn Grain Silo Level Monitoring System Using HC-SR04",
+    authors: ["Annisa Nur Azmi", "Farhan Garindesta", "Muhamad Iqbal Firdaus", SELF],
+    venue: "Jurnal Informatika dan Teknik Elektro Terapan",
+    year: 2026,
+    type: "journal",
+    doi: "10.23960/jitet.v14i3.9878",
+  },
+  {
+    title: "Artifact-Guided Logit Fusion of Fine-tuned CNN and ViT Branches for AI-Generated Image Detection: Implications for AI Literacy in Informatics Education",
+    authors: [SELF, "Yusuf Athallah Adriyansyah", "Feri Adriyanto"],
+    venue: "IJIE (Indonesian Journal of Informatics Education)",
+    year: 2026,
+    type: "journal",
+    doi: "10.20961/ijie.v10i1.126345",
+  },
+  {
+    title: "Accuracy–Efficiency Trade-off Analysis of CNN Backbones for Multi-Class Waste Classification",
+    authors: [SELF, "Irgi Surya", "Resa Pramudita"],
+    venue: "Jurnal Sains Nalar dan Aplikasi Teknologi Informasi",
+    year: 2026,
+    type: "journal",
+    doi: "10.20885/snati.v5.i2.48169",
+  },
+  {
+    title: "Student Behavior Detection Using YOLOv10 for Classroom Engagement Analysis",
+    authors: ["Resa Pramudita", SELF, "Ilyasa Nafan Faza", "Jaja Kustija", "Ibnu Hartopo", "Muhammad Adli Rizqulloh"],
+    venue: "Jurnal Nasional Teknik Elektro dan Teknologi Informasi (JNTETI)",
+    year: 2026,
+    type: "journal",
+    doi: "10.22146/jnteti.v15i2.24611",
+  },
+  {
+    title: "Hyperparameter Sensitivity of Vanilla Knowledge Distillation for Compact CNNs on CIFAR-100",
+    authors: [SELF, "Raden Muhammad Rafi Rachman", "Shifa Rangga Saputra", "Daffa Irsyad Nugraha"],
+    venue: "Journal of Computer Networks, Architecture and High Performance Computing",
+    year: 2026,
+    type: "journal",
+    doi: "10.47709/cnahpc.v8i2.8239",
+  },
+  {
+    title: "Rethinking Efficiency: A Comparative Study of Lightweight CNN Architectures for Image Classification",
+    authors: [SELF, "Naufal Nadhif Rabbani Iskandar", "Rafi Zahran Fauzi"],
+    venue: "Journal of Intelligent Systems Technology and Informatics",
+    year: 2026,
+    type: "journal",
+    doi: "10.64878/jistics.v2i1.167",
+  },
+  {
+    title: "Optimization of IoT-Based Monitoring System for Automatic Power Factor Correction Using PZEM-004T Sensor",
+    authors: ["Maman Somantri", SELF, "Irgi Surya"],
+    venue: "Indonesian Journal of Electrical Engineering and Computer Science",
+    year: 2025,
+    type: "journal",
+    doi: "10.11591/ijeecs.v39.i2.pp860-873",
+  },
+  {
+    title: "Workshop on IoT EDUTrainee Utilization to Enhance Competency of Vocational School Teachers in IoT Implementation",
+    authors: ["Resa Pramudita", "Maman Somantri", SELF, "Muhammad Adli Rizqulloh"],
+    venue: "REKA ELKOMIKA: Jurnal Pengabdian kepada Masyarakat",
+    year: 2025,
+    type: "journal",
+    pdf: "https://ejurnal.itenas.ac.id/index.php/rekaelkomika_pkm/article/download/12463/3838",
+  },
+  {
+    title: "Design and Evaluation of an Augmented Reality Application for Learning Workshop Tool Recognition",
+    authors: ["Resa Pramudita", "Dedi Rohendi", "Roer Eka Pawinanto", "Muhammad Adli Rizqulloh", SELF, "Dedy Suryadi", "Iwa Kuntadi"],
+    venue: "Jurnal Pendidikan Multimedia (Edsence)",
+    year: 2024,
+    type: "journal",
+    doi: "10.17509/edsence.v6i2.74815",
+  },
+  {
+    title: "Air Filtration System Utilizing Biomimetic Technology and IoT for Air Quality Improvement",
+    authors: [SELF, "Silmi Ath Thahirah Al Azhima", "Resa Pramudita", "Dadang Lukman Hakim", "Hanifah Indah Rahmawati", "Mutiara Nabila Azmi", "Rafi Rahman Fauzi", "Maman Somantri", "Sri Rahayu"],
+    venue: "Ultima Computing: Jurnal Sistem Komputer",
+    year: 2024,
+    type: "journal",
+    doi: "10.31937/sk.v16i2.3871",
+  },
+  {
+    title: "One-Phase Smart Switch Using OpenCV Hand Gesture Recognition",
+    authors: [SELF, "Saiqa Fatur Khairi", "Neneng Puspita Kaniarudi", "Silmi Ath Thahirah Al Azhima", "Nurul Fahmi Arief Hakim", "Iwan Kustiawan", "Mariya Al Qibtya", "Siscka Elvyanti"],
+    venue: "Ultima Computing: Jurnal Sistem Komputer",
+    year: 2024,
+    type: "journal",
+    doi: "10.31937/sk.v16i1.3633",
+  },
+  {
+    title: "Rancang Bangun Sistem Kipas Angin Daur Ulang 12 Volt Berbasis Sensor Suhu dan PIR",
+    authors: [SELF, "Muhammad Saseno", "Raden Muhammad Rafi Rachman", "Ryan Nurhidayat", "Pingky Setiawati"],
+    venue: "Jurnal Intelek dan Cendikiawan Nusantara",
+    year: 2024,
+    type: "journal",
+    pdf: "https://jicnusantara.com/index.php/jicn/article/download/344/413",
+  },
 ];
 
-const focusAreas = [
-  {
-    title: "LLM Knowledge Assistant",
-    caption: "Internal document retrieval and response generation",
-  },
-  {
-    title: "AIoT Vision System",
-    caption: "Wildlife detection and automated field alerts",
-  },
-  {
-    title: "Embedded Intelligence",
-    caption: "Sensors, microcontrollers, and hardware integration",
-  },
+const publicationTypeLabel: Record<PublicationType, string> = {
+  conference: "Conference",
+  journal: "Journal",
+  preprint: "Preprint",
+};
+
+const countByType = (type: PublicationType) =>
+  publications.filter((publication) => publication.type === type).length;
+
+const metrics: [string, string][] = [
+  [String(publications.length), "Publications & preprints"],
+  [String(countByType("conference")), "IEEE conference papers"],
+  ["4.0", "Current MSc GPA"],
+  ["#1", "Best Graduate, FPTI UPI"],
 ];
 
 const projects: Project[] = [
@@ -399,21 +587,162 @@ const mediaCoverage: MediaItem[] = [
   },
 ];
 
+type FilterValue = "all" | PublicationType;
+
+const publicationFilters: { value: FilterValue; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "conference", label: "Conference" },
+  { value: "journal", label: "Journal" },
+  { value: "preprint", label: "Preprint" },
+];
+
 function SectionHeader({
+  index,
   eyebrow,
   title,
   description,
+  id,
 }: {
+  index: string;
   eyebrow: string;
   title: string;
   description?: string;
+  id: string;
 }) {
   return (
     <div className="section-header">
-      <span>{eyebrow}</span>
-      <h2>{title}</h2>
-      {description ? <p>{description}</p> : null}
+      <p className="section-index">
+        <span>{index}</span>
+        {eyebrow}
+      </p>
+      <h2 id={id}>{title}</h2>
+      {description ? <p className="section-lede">{description}</p> : null}
     </div>
+  );
+}
+
+function AuthorList({ authors }: { authors: string[] }) {
+  return (
+    <p className="pub-authors">
+      {authors.map((author, index) => (
+        <span key={`${author}-${index}`}>
+          {author === SELF ? <strong>{author}</strong> : author}
+          {index < authors.length - 1 ? ", " : ""}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+function Publications() {
+  const [filter, setFilter] = useState<FilterValue>("all");
+
+  const visible = useMemo(
+    () =>
+      publications.filter((publication) => filter === "all" || publication.type === filter),
+    [filter]
+  );
+
+  const years = useMemo(
+    () => Array.from(new Set(visible.map((publication) => publication.year))).sort((a, b) => b - a),
+    [visible]
+  );
+
+  return (
+    <section id="publications" className="section" aria-labelledby="publications-title">
+      <div className="container">
+        <SectionHeader
+          index="02"
+          eyebrow="Publications"
+          id="publications-title"
+          title="Papers, proceedings, and preprints."
+          description="Computer vision, efficient deep learning, anomaly detection, and IoT systems. My name is shown in bold."
+        />
+
+        <div className="pub-toolbar">
+          <div className="chip-list" role="group" aria-label="Filter publications by type">
+            {publicationFilters.map((option) => {
+              const count =
+                option.value === "all" ? publications.length : countByType(option.value);
+              return (
+                <button
+                  type="button"
+                  key={option.value}
+                  className="chip"
+                  aria-pressed={filter === option.value}
+                  onClick={() => setFilter(option.value)}
+                >
+                  {option.label}
+                  <span className="chip-count">{count}</span>
+                </button>
+              );
+            })}
+          </div>
+          <a className="text-link" href={profile.scholar} target="_blank" rel="me noreferrer">
+            Full list on Google Scholar
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </div>
+
+        <p className="sr-only" aria-live="polite">
+          Showing {visible.length} publications
+        </p>
+
+        {years.map((year) => (
+          <div className="pub-year" key={year}>
+            <h3 className="pub-year-label">{year}</h3>
+            <ol className="pub-list">
+              {visible
+                .filter((publication) => publication.year === year)
+                .map((publication) => {
+                  const primaryUrl = publication.doi
+                    ? `https://doi.org/${publication.doi}`
+                    : publication.pdf;
+                  return (
+                    <li className="pub-item" key={publication.title}>
+                      <span className={`pub-type pub-type-${publication.type}`}>
+                        {publicationTypeLabel[publication.type]}
+                      </span>
+                      <div className="pub-body">
+                        <h4 className="pub-title">
+                          {primaryUrl ? (
+                            <a href={primaryUrl} target="_blank" rel="noreferrer">
+                              {publication.title}
+                            </a>
+                          ) : (
+                            publication.title
+                          )}
+                        </h4>
+                        <AuthorList authors={publication.authors} />
+                        <p className="pub-venue">
+                          <em>{publication.venue}</em>, {publication.year}
+                        </p>
+                        <div className="pub-links">
+                          {publication.doi ? (
+                            <a
+                              href={`https://doi.org/${publication.doi}`}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              DOI: {publication.doi}
+                            </a>
+                          ) : null}
+                          {publication.pdf ? (
+                            <a href={publication.pdf} target="_blank" rel="noreferrer">
+                              <FileText size={14} aria-hidden="true" />
+                              PDF
+                            </a>
+                          ) : null}
+                        </div>
+                      </div>
+                    </li>
+                  );
+                })}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 
@@ -440,35 +769,44 @@ function App() {
   }, [menuOpen]);
 
   return (
-    <main className="app">
-      <header className="navbar">
-        <a className="brand" href="#top" aria-label="Back to top">
-          MRF
-        </a>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
 
-        <nav className="nav-desktop" aria-label="Primary navigation">
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
+      <header className="site-header">
+        <div className="container header-inner">
+          <a className="brand" href="#top" aria-label="Mochamad Rizal Fauzan, back to top">
+            <span className="brand-mark" aria-hidden="true">
+              MRF
+            </span>
+            <span className="brand-name">Mochamad Rizal Fauzan</span>
+          </a>
 
-        <a className="nav-button" href={`mailto:${profile.email}`}>
-          <Mail size={16} aria-hidden="true" />
-          Contact
-        </a>
+          <nav className="nav-desktop" aria-label="Primary navigation">
+            {navItems.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ))}
+          </nav>
 
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-label="Open menu"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-menu"
-          onClick={() => setMenuOpen(true)}
-        >
-          <Menu size={20} aria-hidden="true" />
-        </button>
+          <a className="button button-primary button-small nav-contact" href="#contact">
+            <Mail size={16} aria-hidden="true" />
+            Contact
+          </a>
+
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMenuOpen(true)}
+          >
+            <Menu size={22} aria-hidden="true" />
+          </button>
+        </div>
       </header>
 
       <AnimatePresence>
@@ -485,382 +823,308 @@ function App() {
             transition={{ duration: 0.18 }}
           >
             <div className="mobile-menu-top">
-              <span className="mono">NAVIGATION</span>
+              <span className="brand-name">Mochamad Rizal Fauzan</span>
               <button
                 type="button"
                 className="nav-toggle"
                 aria-label="Close menu"
                 onClick={() => setMenuOpen(false)}
               >
-                <X size={20} aria-hidden="true" />
+                <X size={22} aria-hidden="true" />
               </button>
             </div>
 
             <nav aria-label="Mobile navigation">
-              {navItems.map((item, index) => (
-                <motion.a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMenuOpen(false)}
-                  initial={{ opacity: 0, x: -16 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.04 * index + 0.05 }}
-                >
-                  <span className="mono">{String(index + 1).padStart(2, "0")}</span>
+              {[...navItems, { href: "#contact", label: "Contact" }].map((item, index) => (
+                <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+                  <span className="mobile-index">{String(index + 1).padStart(2, "0")}</span>
                   {item.label}
-                  <ArrowUpRight size={18} aria-hidden="true" />
-                </motion.a>
+                </a>
               ))}
             </nav>
-
-            <a
-              className="mobile-menu-contact"
-              href={`mailto:${profile.email}`}
-              onClick={() => setMenuOpen(false)}
-            >
-              <Mail size={18} aria-hidden="true" />
-              {profile.email}
-            </a>
           </motion.div>
         ) : null}
       </AnimatePresence>
 
-      <section id="top" className="hero">
-        <div className="hero-copy">
-          <div className="availability">
-            <span className="availability-dot" aria-hidden="true" />
-            <span className="availability-text">
-              Open to AI Research, Computer Vision, and Research Engineering roles
-            </span>
-          </div>
+      <main id="main">
+        <section id="top" className="hero" aria-labelledby="hero-name">
+          <div className="container hero-grid">
+            <div className="hero-copy">
+              <p className="kicker">{profile.title}</p>
+              <h1 id="hero-name">{profile.name}</h1>
+              <p className="hero-affiliation">
+                MSc candidate in Electrical Engineering and Computer Science,{" "}
+                <strong>National Taipei University of Technology</strong>. Best Graduate of FPTI,{" "}
+                <strong>Universitas Pendidikan Indonesia</strong>.
+              </p>
+              <p className="hero-summary">{profile.summary}</p>
 
-          <h1>{profile.name}</h1>
-          <h2>{profile.title}</h2>
-          <p>{profile.summary}</p>
+              <p className="availability">
+                <span className="availability-dot" aria-hidden="true" />
+                Open to AI research, computer vision, and research engineering roles
+              </p>
 
-          <div className="hero-actions">
-            <a href="#live-scan" className="primary-button">
-              <Crosshair size={18} aria-hidden="true" />
-              Run the live demo
-            </a>
-            <a href="#case-study" className="secondary-button">
-              View Case Studies
-              <ArrowUpRight size={18} aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="profile-links" aria-label="Professional links">
-            {profileLinks.map((link) => {
-              const Icon = link.icon;
-
-              return (
-                <a
-                  href={link.href}
-                  key={link.label}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Open ${link.label}`}
-                >
-                  <Icon size={18} aria-hidden="true" />
-                  <span>
-                    <strong>{link.label}</strong>
-                    <small>{link.meta}</small>
-                  </span>
-                  <ExternalLink size={15} aria-hidden="true" />
+              <div className="hero-actions">
+                <a href="#publications" className="button button-primary">
+                  <BookOpen size={18} aria-hidden="true" />
+                  Read publications
                 </a>
-              );
-            })}
-          </div>
-        </div>
+                <a href="#live-scan" className="button button-secondary">
+                  <Crosshair size={18} aria-hidden="true" />
+                  Try the live demo
+                </a>
+              </div>
 
-        <aside className="hero-visual" aria-label="Profile snapshot">
-          <div className="profile-photo-shell">
-            <img src={profilePhotoUrl} alt="Mochamad Rizal Fauzan formal portrait" />
+              <ul className="profile-links" aria-label="Research and professional profiles">
+                {profileLinks.map((link) => {
+                  const Icon = link.icon;
+                  return (
+                    <li key={link.label}>
+                      <a href={link.href} target="_blank" rel="me noreferrer">
+                        <Icon size={18} aria-hidden="true" />
+                        {link.label}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <figure className="hero-portrait">
+              <img
+                src={profilePhotoUrl}
+                alt="Portrait of Mochamad Rizal Fauzan"
+                width={720}
+                height={900}
+                fetchPriority="high"
+              />
+              <figcaption>
+                <span>{profile.current}</span>
+                <span className="portrait-location">
+                  <MapPin size={15} aria-hidden="true" />
+                  {profile.location}
+                </span>
+              </figcaption>
+            </figure>
           </div>
 
-          <div className="profile-card">
-            <span>Portfolio Snapshot</span>
-            <h3>AI · Vision · IoT · Research Engineering</h3>
-            <p>{profile.current}</p>
-            <small>
-              <MapPin size={15} aria-hidden="true" />
-              {profile.location}
-            </small>
+          <div className="container">
+            <dl className="facts">
+              {metrics.map(([value, label]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
+        </section>
 
-          <div className="focus-stack">
-            {focusAreas.map((card) => (
-              <article key={card.title}>
-                <strong>{card.title}</strong>
-                <span>{card.caption}</span>
+        <section id="research" className="section" aria-labelledby="research-title">
+          <div className="container">
+            <SectionHeader
+              index="01"
+              eyebrow="Research focus"
+              id="research-title"
+              title="Applied AI with real engineering depth."
+              description="My research sits where models meet hardware and the field: perception systems that have to run, be measured, and hold up outside the lab."
+            />
+            <ol className="focus-grid">
+              {researchFocus.map((item, index) => (
+                <li key={item.title}>
+                  <span className="focus-number">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <Publications />
+
+        <section id="projects" className="section section-tinted" aria-labelledby="projects-title">
+          <div className="container">
+            <SectionHeader
+              index="03"
+              eyebrow="Selected projects"
+              id="projects-title"
+              title="Systems built, tested, and taken into real settings."
+              description="Pick a project to see the problem, the approach, and what came out of it."
+            />
+
+            <div className="case-layout">
+              <div className="project-list" role="group" aria-label="Projects">
+                {projects.map((project) => {
+                  const Icon = project.icon;
+                  const selected = activeProject.id === project.id;
+                  return (
+                    <button
+                      type="button"
+                      key={project.id}
+                      className="project-selector"
+                      onClick={() => setActiveProjectId(project.id)}
+                      aria-pressed={selected}
+                      aria-controls="project-detail"
+                    >
+                      <span className="project-selector-label">
+                        <Icon size={15} aria-hidden="true" />
+                        {project.label}
+                      </span>
+                      <strong>{project.title}</strong>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <article id="project-detail" className="case-panel" aria-live="polite">
+                <p className="case-meta">
+                  <span>{activeProject.period}</span>
+                  <span>{activeProject.label}</span>
+                </p>
+                <h3>{activeProject.title}</h3>
+                <p className="case-intro">{activeProject.oneLine}</p>
+
+                <dl className="case-blocks">
+                  <div>
+                    <dt>Problem</dt>
+                    <dd>{activeProject.problem}</dd>
+                  </div>
+                  <div>
+                    <dt>Approach</dt>
+                    <dd>{activeProject.solution}</dd>
+                  </div>
+                  <div>
+                    <dt>Outcome</dt>
+                    <dd>{activeProject.impact}</dd>
+                  </div>
+                </dl>
+
+                <ul className="tag-list" aria-label="Highlights">
+                  {activeProject.highlights.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="case-stack">
+                  <span>Stack:</span> {activeProject.stack.join(" · ")}
+                </p>
               </article>
-            ))}
+            </div>
           </div>
-        </aside>
-      </section>
+        </section>
 
-      <LiveScan />
+        <LiveScan />
 
-      <section className="metrics" aria-label="Career metrics">
-        {metrics.map(([value, label]) => (
-          <article key={label}>
-            <strong>{value}</strong>
-            <span>{label}</span>
-          </article>
-        ))}
-      </section>
-
-      <section id="work" className="section">
-        <SectionHeader
-          eyebrow="Operating Profile"
-          title="Applied AI profile with real engineering depth."
-          description="Built for recruiters who need to quickly see academic strength, applied systems capability, measurable impact, and technical ownership."
-        />
-
-        <div className="position-grid">
-          <article>
-            <span>01</span>
-            <h3>AI systems that connect research and implementation</h3>
-            <p>
-              Experience with LLM-based assistants, document retrieval, backend processing,
-              user interfaces, and applied AI workflows.
-            </p>
-          </article>
-
-          <article>
-            <span>02</span>
-            <h3>Computer vision beyond static experiments</h3>
-            <p>
-              Project work includes AIoT detection, automated response, real-time alerts,
-              and field-oriented monitoring.
-            </p>
-          </article>
-
-          <article>
-            <span>03</span>
-            <h3>Electrical engineering foundation</h3>
-            <p>
-              Strong background in embedded systems, sensors, microcontrollers, IoT,
-              power electronics, and control systems.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="case-study" className="section case-section">
-        <SectionHeader
-          eyebrow="Field Cases"
-          title="Projects I built, tested, and brought into real settings."
-          description="Pick a project to see what I worked on, how I approached the build, and what came out of it."
-        />
-
-        <div className="case-layout">
-          <div className="project-list">
-            {projects.map((project) => {
-              const Icon = project.icon;
-
-              return (
-                <button
-                  type="button"
-                  key={project.id}
-                  className={`project-selector ${
-                    activeProject.id === project.id ? "active" : ""
-                  }`}
-                  onMouseEnter={() => setActiveProjectId(project.id)}
-                  onFocus={() => setActiveProjectId(project.id)}
-                  onClick={() => setActiveProjectId(project.id)}
-                  aria-pressed={activeProject.id === project.id}
-                >
-                  <span className="project-selector-label">
-                    <Icon size={15} aria-hidden="true" />
-                    {project.label}
-                  </span>
-                  <strong>{project.title}</strong>
-                  <p>{project.oneLine}</p>
-                </button>
-              );
-            })}
-          </div>
-
-          <article className="case-panel">
-            <div className="case-panel-top">
-              <span>{activeProject.period}</span>
-              <strong>{activeProject.label}</strong>
-            </div>
-
-            <h3>{activeProject.title}</h3>
-            <p className="case-intro">{activeProject.oneLine}</p>
-
-            <div className="case-blocks">
-              <div>
-                <span>Problem</span>
-                <p>{activeProject.problem}</p>
-              </div>
-
-              <div>
-                <span>Solution</span>
-                <p>{activeProject.solution}</p>
-              </div>
-
-              <div>
-                <span>Impact</span>
-                <p>{activeProject.impact}</p>
-              </div>
-            </div>
-
-            <div className="case-stack">
-              {activeProject.stack.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </div>
-
-            <div className="case-highlights">
-              {activeProject.highlights.map((item) => (
-                <div key={item}>{item}</div>
-              ))}
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="timeline" className="section">
-        <SectionHeader
-          eyebrow="Trajectory"
-          title="A visual path across AI research, engineering, and academic excellence."
-        />
-
-        <div className="timeline">
-          {timeline.map((item, index) => (
-            <article className="timeline-item" key={`${item.year}-${item.title}`}>
-              <div className="timeline-node">
-                <span>{index + 1}</span>
-              </div>
-              <div className="timeline-content">
-                <small>{item.year}</small>
-                <h3>{item.title}</h3>
-                <strong>{item.organization}</strong>
-                <p>{item.description}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section id="proof" className="section proof-section">
-        <SectionHeader
-          eyebrow="Field Log"
-          title="Public coverage that backs the engineering story."
-          description="Recruiters can verify projects, funding, outreach, and international activity through external university and school publications."
-        />
-
-        <div className="proof-layout">
-          <aside className="proof-summary" aria-label="Proof summary">
-            <article>
-              <Newspaper size={22} aria-hidden="true" />
-              <strong>9 public references</strong>
-              <span>Coverage from UPI, FPTI UPI, and SMAN 6 Cirebon.</span>
-            </article>
-            <article>
-              <Award size={22} aria-hidden="true" />
-              <strong>Funded innovation</strong>
-              <span>PKM-backed IoT and air-quality project activity.</span>
-            </article>
-            <article>
-              <GraduationCap size={22} aria-hidden="true" />
-              <strong>Research visibility</strong>
-              <span>Scholar profile plus publication-oriented engineering work.</span>
-            </article>
-          </aside>
-
-          <div className="media-grid">
-            {mediaCoverage.map((item, index) => (
-              <a
-                className={`media-card ${index === 0 ? "featured" : ""}`}
-                href={item.url}
-                key={item.url}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <div className="media-card-top">
-                  <span className="media-ref mono">
-                    LOG-{String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="media-tag">{item.tag}</span>
-                  <ExternalLink size={16} aria-hidden="true" />
-                </div>
-                <h3>{item.title}</h3>
-                <p>{item.summary}</p>
-                <div className="media-meta">
-                  <strong>{item.source}</strong>
-                  <span className="mono">{item.date}</span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="skills" className="section">
-        <SectionHeader
-          eyebrow="Capability Matrix"
-          title="Balanced across AI, software, embedded systems, and electrical engineering."
-        />
-
-        <div className="skills-grid">
-          {skills.map(([group, items]) => (
-            <article key={group} className="skill-card">
-              <h3>{group}</h3>
-              <div>
-                {items.map((skill) => (
-                  <span key={skill}>{skill}</span>
+        <section id="experience" className="section" aria-labelledby="experience-title">
+          <div className="container two-col">
+            <div>
+              <SectionHeader
+                index="05"
+                eyebrow="Experience & education"
+                id="experience-title"
+                title="Trajectory."
+              />
+              <ol className="timeline">
+                {timeline.map((item) => (
+                  <li key={`${item.year}-${item.title}`}>
+                    <span className="timeline-year">{item.year}</span>
+                    <div>
+                      <h3>{item.title}</h3>
+                      <p className="timeline-org">{item.organization}</p>
+                      <p>{item.description}</p>
+                    </div>
+                  </li>
                 ))}
-              </div>
-            </article>
-          ))}
+              </ol>
+            </div>
+
+            <aside className="side-panel" aria-labelledby="recognition-title">
+              <h3 id="recognition-title">Awards & certifications</h3>
+              <ul className="plain-list">
+                {recognition.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+
+              <h3 className="side-panel-next">Skills</h3>
+              <dl className="skill-list">
+                {skills.map(([group, items]) => (
+                  <div key={group}>
+                    <dt>{group}</dt>
+                    <dd>{items.join(", ")}</dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          </div>
+        </section>
+
+        <section id="news" className="section section-tinted" aria-labelledby="news-title">
+          <div className="container">
+            <SectionHeader
+              index="06"
+              eyebrow="In the news"
+              id="news-title"
+              title="Independent coverage of the work."
+              description="University and school publications reporting on projects, funding, outreach, and international activity."
+            />
+            <ul className="news-list">
+              {mediaCoverage.map((item) => (
+                <li key={item.url}>
+                  <a href={item.url} target="_blank" rel="noreferrer">
+                    <span className="news-meta">
+                      <span>{item.source}</span>
+                      <span>{item.date}</span>
+                    </span>
+                    <span className="news-title">{item.title}</span>
+                    <span className="news-summary">{item.summary}</span>
+                    <span className="news-tag">{item.tag}</span>
+                    <ExternalLink className="news-icon" size={16} aria-hidden="true" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="contact" className="contact" aria-labelledby="contact-title">
+          <div className="container contact-grid">
+            <div>
+              <p className="section-index section-index-inverse">
+                <span>07</span>Contact
+              </p>
+              <h2 id="contact-title">Open to research collaboration and engineering roles.</h2>
+              <p>
+                Research collaboration, internships, and technical roles in applied AI, LLM systems,
+                computer vision, IoT, and hardware-software integration.
+              </p>
+            </div>
+            <div className="contact-actions">
+              <a className="button button-light" href={`mailto:${profile.email}`}>
+                <Mail size={18} aria-hidden="true" />
+                {profile.email}
+              </a>
+              <a
+                className="button button-outline-light"
+                href={profile.linkedin}
+                target="_blank"
+                rel="me noreferrer"
+              >
+                <BriefcaseBusiness size={18} aria-hidden="true" />
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <div className="container footer-inner">
+          <span>© {new Date().getFullYear()} Mochamad Rizal Fauzan</span>
+          <span>AI Research · Computer Vision · Electrical Engineering</span>
         </div>
-      </section>
-
-      <section className="section recognition">
-        <SectionHeader
-          eyebrow="Commendations"
-          title="Awards, certifications, and academic activities."
-        />
-
-        <div className="recognition-grid">
-          {recognition.map((item) => (
-            <article key={item}>{item}</article>
-          ))}
-        </div>
-      </section>
-
-      <section className="contact-section">
-        <div>
-          <span>Contact</span>
-          <h2>Interested in AI research, computer vision, and engineering roles.</h2>
-          <p>
-            Available for research collaboration, internship applications, and technical
-            roles involving applied AI, LLM systems, computer vision, IoT, and
-            hardware-software integration.
-          </p>
-        </div>
-
-        <div className="contact-actions">
-          <a href={`mailto:${profile.email}`}>
-            <Mail size={18} aria-hidden="true" />
-            {profile.email}
-          </a>
-          <a href={profile.linkedin} target="_blank" rel="noreferrer">
-            <BriefcaseBusiness size={18} aria-hidden="true" />
-            LinkedIn Profile
-          </a>
-        </div>
-      </section>
-
-      <footer>
-        <span>© {new Date().getFullYear()} Mochamad Rizal Fauzan</span>
-        <span>AI Research · Computer Vision · Electrical Engineering</span>
       </footer>
-    </main>
+    </>
   );
 }
 

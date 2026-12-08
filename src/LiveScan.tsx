@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Camera, Radar, ShieldCheck, Square, RotateCcw } from "lucide-react";
+import { Camera, ShieldCheck, Square, RotateCcw } from "lucide-react";
 
 // BlazeFace runs entirely client-side. No frame ever leaves the device.
 // tfjs + the model are pulled in via dynamic import on first activation so
@@ -266,11 +266,12 @@ export default function LiveScan() {
     : { type: "spring" as const, stiffness: 520, damping: 32 };
 
   return (
-    <section id="live-scan" className="scan" aria-label="Live computer vision demo">
+    <section id="live-scan" className="scan section" aria-label="Live computer vision demo">
+      <div className="container">
       <div className="scan-head">
-        <span className="eyebrow eyebrow-live">
-          <Radar size={14} aria-hidden="true" /> Signature · Live Model
-        </span>
+        <p className="section-index">
+          <span>04</span>Live demo
+        </p>
         <h2>This portfolio can see you.</h2>
         <p>
           Not a video, not a mockup. Click activate and a real face-detection
@@ -372,6 +373,7 @@ export default function LiveScan() {
         <ShieldCheck size={15} aria-hidden="true" />
         Everything runs on your device. No frame is ever uploaded to any server.
       </p>
+      </div>
     </section>
   );
 }
